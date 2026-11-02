@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import GBS from './GBS.jsx';
 import Transfusion from './Transfusion.jsx';
 import { NonVariceal, Variceal } from './Pathways.jsx';
+import { Cases, Quiz, MindMap } from './Teach.jsx';
 import { sources, Intro } from './components.jsx';
 import './styles.css';
 
@@ -33,8 +34,13 @@ const tabs = [
   ['transfusion', '輸血策略', Transfusion],
   ['nonvariceal', '非靜脈曲張', NonVariceal],
   ['variceal', '靜脈曲張', Variceal],
+  ['cases', '示範病例', Cases],
+  ['quiz', '考題', Quiz],
+  ['map', '心智圖', MindMap],
   ['references', '參考來源', References],
 ];
+
+const teachTabs = ['cases', 'quiz', 'map'];
 
 const tabFromHash = () => Math.max(0, tabs.findIndex(([id]) => `#${id}` === location.hash));
 
@@ -47,9 +53,19 @@ function App() {
     return () => removeEventListener('hashchange', onHash);
   }, []);
 
+  // On phones the tab row scrolls sideways; keep the current tab in view.
+  useEffect(() => {
+    document.querySelector('nav button[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [tab]);
+
   const select = i => {
     setTab(i);
     history.replaceState(null, '', `#${tabs[i][0]}`);
+  };
+
+  const go = id => {
+    select(tabs.findIndex(([t]) => t === id));
+    scrollTo(0, 0);
   };
 
   return <div className="app">
@@ -68,7 +84,7 @@ function App() {
     </nav>
     <main id="content" tabIndex="-1">
       {/* Keep every tab mounted so inputs survive tab switches. */}
-      {tabs.map(([id, , Panel], i) => <div key={id} hidden={tab !== i}><Panel /></div>)}
+      {tabs.map(([id, , Panel], i) => <div key={id} hidden={tab !== i} className={teachTabs.includes(id) ? 'teach-tab' : undefined}><Panel go={go} /></div>)}
     </main>
     <p className="privacy">僅在此瀏覽器計算，不儲存病人資料。</p>
     <footer>

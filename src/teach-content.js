@@ -1,0 +1,200 @@
+// Teaching content for the 示範病例 / 考題 / 心智圖 tabs (no React, so tests can assert it against clinical.js).
+// Every patient below is fictional. Sources read 2026-11-02; ESGE 2026, ACG–CAG 2022 and Lau 2020 from abstracts only.
+
+// `tools` values are the exact inputs of each calculator tab; `expect` is asserted in tests/teach.test.js.
+export const cases = [
+  {
+    id: 'c1', tag: '極低風險', title: '單次黑便，生命徵象正常',
+    stem: '36 歲男性，昨晚解一次黑便，今早到急診。近一週因腰痛自行服用 ibuprofen。無暈厥，無肝病或心臟病史。血壓 124/76 mmHg，心跳 82/分，Hb 13.8 g/dL，BUN 14 mg/dL。意識清楚，太太同住，明天可回診。',
+    tools: {
+      gbs: { sex: 'male', bun: '14', hb: '13.8', sbp: '124', hr: '82', melena: 'yes', syncope: 'no', hepatic: 'no', failure: 'no' },
+      tx: { hb: '13.8', context: 'stable' },
+    },
+    expect: { gbs: 1 },
+    steps: [
+      { q: '一定要住院嗎？', a: '不一定。GBS 1 分落在 ≤1 的極低風險範圍，ACG 2021 與 ESGE 2021 都支持門診處置加門診內視鏡。黑便那 1 分不會把他推出這個範圍。' },
+      { q: '分數之外，還要確認什麼？', a: '臨床穩定、沒有持續出血、確定能回診。這些條件有一項不成立，就算 GBS 0 也不該讓他走。分數回答的是「需不需要院內介入」，不是出院許可。' },
+      { q: 'Hb 13.8 能當作沒有大量失血的證據嗎？', a: '不能單憑這一點。急性出血初期 Hb 可能還沒下降，要連同心跳、血壓與症狀一起看。交代他再次黑便或吐血、頭暈或暈厥、胸痛就回診。' },
+      { q: '回家前的處置？', a: '停用 NSAID，安排門診內視鏡。若確認為消化性潰瘍，檢測 H. pylori。' },
+    ],
+    pitfall: 'GBS 不能排除靜脈曲張出血。已知或疑似肝硬化的病人，不要只看分數決定分流。',
+    src: 'ACG 2021 #1；ESGE 2021 分流建議',
+  },
+  {
+    id: 'c2', tag: '休克與再出血', title: '後壁十二指腸潰瘍噴血',
+    stem: '66 歲男性，解大量黑便後暈厥送醫。到院血壓 86/50 mmHg，心跳 122/分，Hb 8.2 g/dL，BUN 48 mg/dL。無心血管或肝病史。復甦後胃鏡見十二指腸球部後壁 2.5 cm 潰瘍噴血（Forrest Ia），止血成功。住院第 2 天再度解大量血便，血壓又掉到 88/54 mmHg。',
+    tools: {
+      gbs: { sex: 'male', bun: '48', hb: '8.2', sbp: '86', hr: '122', melena: 'yes', syncope: 'yes', hepatic: 'no', failure: 'no' },
+      tx: { hb: '8.2', context: 'acute' },
+      forrest: { forrest: 'active' },
+    },
+    expect: { gbs: 17, tx: '立即個別化評估' },
+    steps: [
+      { q: 'Hb 8.2 高於 7，先不輸血？', a: '不行。限制性輸血的試驗排除了致命大出血，而且低血壓病人輸液後 Hb 還會往下掉。ACG 2021 認為這類病人可在 Hb 達 7 之前就輸血。這裡應選「ACS／休克／持續大量失血」情境，不是一般穩定情境。' },
+      { q: '內視鏡要多快？', a: '先復甦，再於到院 24 小時內做。ESGE 2021 不建議常規 ≤12 小時。Lau 2020 收 GBS ≥12 共 516 人，<6 小時組 30 天死亡 8.9%，6–24 小時組 6.6%，沒有顯示提早較好。ESGE 2026 #4 的例外是足夠復甦後仍不穩定者。' },
+      { q: '內視鏡前可以用什麼藥？', a: '嚴重或持續出血符合 ESGE 2021 使用 erythromycin 的對象：250 mg IV，內視鏡前 30–120 分鐘（ACG 2021 寫 20–90 分鐘），先確認 QT。Tranexamic acid 不建議，ESGE 2021 引用 HALT-IT 未見死亡獲益。' },
+      { q: '這顆潰瘍怎麼止血？', a: 'Forrest Ia：epinephrine 加第二種方式（接觸式熱凝固或機械夾），epinephrine 不單用。ESGE 2021 對 >2 cm、血管 >2 mm、位於高風險血管區或纖維化的活動出血潰瘍，提到可考慮 cap-mounted clip 作第一線。這位病人大小與位置都符合。' },
+      { q: '止血後的 PPI？', a: '高劑量 72 小時（80 mg bolus + 8 mg/h，或間歇給藥），之後每日兩次到內視鏡後第 14 天，再每日一次。不建議常規 second-look 內視鏡。' },
+      { q: '第 2 天再出血，下一步？', a: '復甦後重做內視鏡，不是直接手術或栓塞（ACG 2021 #15）。這次考慮 over-the-scope clip（ACG 2021 #12；ESGE 2021）。第二次內視鏡仍失敗就做 TAE，TAE 不可得或失敗才手術（ACG 2021 #16；ESGE 2021）。' },
+    ],
+    pitfall: '這位病人的 GBS 17 分並不等於要趕 6 小時內內視鏡。真正要趕的是復甦，以及復甦後仍不穩定的情況。',
+    src: 'ACG 2021 #2、#3、#5、#12、#15、#16；ESGE 2021；ESGE 2026 #4；Lau 2020',
+  },
+  {
+    id: 'c3', tag: '心血管疾病與 DAPT', title: '放支架 4 個月，吃兩種抗血小板藥',
+    stem: '71 歲女性，4 個月前因心肌梗塞放藥物塗層支架，服用 aspirin 加 clopidogrel。解黑便兩天，活動時喘。無胸痛，心電圖與舊圖相同。血壓 118/70 mmHg，心跳 92/分，Hb 7.6 g/dL，BUN 34 mg/dL。胃鏡見胃潰瘍可見血管（Forrest IIa）。',
+    tools: {
+      gbs: { sex: 'female', bun: '34', hb: '7.6', sbp: '118', hr: '92', melena: 'yes', syncope: 'no', hepatic: 'no', failure: 'no' },
+      tx: { hb: '7.6', context: 'cv' },
+      forrest: { forrest: 'nbvv' },
+    },
+    expect: { gbs: 11, tx: '達 ESGE 心血管疾病情境參考閾值' },
+    steps: [
+      { q: 'Hb 7.6 高於 7，要輸血嗎？', a: '要考慮。她有心血管疾病且血流動力穩定，ESGE 2021 閾值 ≤8 g/dL，輸後目標 ≥10 g/dL（低品質證據）；ACG 2021 認為此族群用 8 g/dL 合理。目標須個別化，輸血後留意容量負荷。' },
+      { q: '如果她有胸痛、心電圖新變化呢？', a: '那是 ACS，要改選急性情境，依當時心臟科指引處理，不套用 ≤8 這個穩定情境的閾值。' },
+      { q: '等停藥效退了再做內視鏡？', a: '不用。ESGE 2021 明確指出抗血小板藥、抗凝血藥或預設的 INR 切點，都不應決定內視鏡時機。' },
+      { q: '兩種抗血小板藥怎麼處理？', a: 'ESGE 2021：aspirin 不中斷；第二種抗血小板藥暫停，儘快恢復，最好 5 天內，並建議會診心臟科。支架才放 4 個月，停藥的血栓風險要一起討論。' },
+      { q: '要輸血小板嗎？', a: 'ACG–CAG 2022 建議，服用抗血小板藥的急性消化道出血病人不輸血小板。' },
+      { q: 'Forrest IIa 怎麼止血？出院帶什麼？', a: '熱凝固、機械夾或硬化劑注射，可單用或合併 epinephrine，epinephrine 不單用。之後高劑量 PPI。ESGE 2021 建議持續 DAPT 者併用 PPI。' },
+    ],
+    pitfall: '次級預防的 aspirin 單方與 DAPT 規則不同。只吃 aspirin 作一級預防者則相反：ESGE 2021 建議暫停，再重新評估適應症。',
+    src: 'ESGE 2021；ACG 2021 #2、#6、#10；ACG–CAG 2022',
+  },
+  {
+    id: 'c4', tag: '抗凝血劑與血塊', title: '心房顫動服用 apixaban，潰瘍上有血塊',
+    stem: '78 歲女性，心房顫動，長期服用 apixaban，最後一劑在 4 小時前。解黑便一天，血壓 126/72 mmHg，心跳 88/分，Hb 10.4 g/dL，BUN 30 mg/dL，沒有持續大量出血的跡象。胃鏡見胃潰瘍覆蓋附著血塊，沖洗後不掉（Forrest IIb）。',
+    tools: {
+      gbs: { sex: 'female', bun: '30', hb: '10.4', sbp: '126', hr: '88', melena: 'yes', syncope: 'no', hepatic: 'no', failure: 'no' },
+      tx: { hb: '10.4', context: 'cv' },
+      forrest: { forrest: 'clot' },
+    },
+    expect: { gbs: 6, tx: '尚未達參考閾值，持續評估' },
+    steps: [
+      { q: '要先給 PCC 或 andexanet 再做胃鏡嗎？', a: '她血流動力穩定，先停藥，不延誤內視鏡（ESGE 2021）。兩份文件對嚴重出血的立場不同：ESGE 2021 說嚴重持續出血可考慮 DOAC 逆轉劑或 PCC；ACG–CAG 2022 建議不給 PCC，也不給 andexanet alfa。遇到危及生命的大出血要個別判斷。' },
+      { q: '若她吃的是 warfarin 且血流動力不穩？', a: 'ESGE 2021：低劑量維生素 K 加 PCC，沒有 PCC 才用 FFP，且不延誤內視鏡。ACG–CAG 2022 則建議不給 FFP 與維生素 K，需要時用 PCC。兩份都偏向 PCC，對維生素 K 看法不同。' },
+      { q: '血塊要不要處理？', a: 'ESGE 2021 建議考慮移除血塊，底下若有活動出血或可見血管再止血。ACG 2021 #7 無法提出贊成或反對建議。ESGE 2026 #5 更明確地建議治療，前提是內視鏡醫師有能力安全移除並處理轉成高風險病灶的情況。' },
+      { q: '決定不動血塊，PPI 呢？', a: 'ESGE 2021：未以內視鏡處理的 IIb 仍給高劑量 PPI。' },
+      { q: '抗凝血劑何時恢復？', a: 'ESGE 2021：出血控制後儘快，最好在出血後 7 天內或稍後，依血栓風險決定，並考慮 DOAC 起效比 warfarin 快。ESGE 2026 #17 改寫為依血栓風險，在臨床適當時儘快恢復。恢復抗凝血者長期併用 PPI。' },
+    ],
+    pitfall: '心房顫動算不算工具裡的「心血管疾病病史」，影響閾值是 7 還是 8。本例依 ESGE 2021 的 acute or chronic cardiovascular disease 選心血管情境，實際仍須臨床判斷。',
+    src: 'ESGE 2021；ESGE 2026 #5、#17；ACG 2021 #7；ACG–CAG 2022',
+  },
+  {
+    id: 'c5', tag: '食道靜脈曲張', title: '酒精性肝硬化，吐血，B9 仍在出血',
+    stem: '54 歲男性，酒精性肝硬化，輕度腹水，利尿劑可控制。今晨吐鮮血約一碗。到院血壓 104/62 mmHg，心跳 112/分，意識清楚，無肝性腦病變。膽紅素 2.6 mg/dL、白蛋白 3.0 g/dL、INR 1.8、Hb 8.4 g/dL、BUN 30 mg/dL。胃鏡見食道靜脈曲張正在出血，套紮後止血。',
+    tools: {
+      gbs: { sex: 'male', bun: '30', hb: '8.4', sbp: '104', hr: '112', melena: 'no', syncope: 'no', hepatic: 'yes', failure: 'no' },
+      tx: { hb: '8.4', context: 'variceal' },
+      tips: { child: '9', active: 'yes', hvpg: '', cp: { bili: '2.6', alb: '3.0', inr: '1.8', ascites: '2', he: '1' } },
+    },
+    expect: { gbs: 14, cp: 9, cls: 'B', tips: 'eligible', tx: 'Hb 高於一般限制性參考閾值' },
+    steps: [
+      { q: '胃鏡之前最先給什麼？', a: '不等內視鏡確認，立即開始血管活性藥和抗生素。例如 octreotide 50 mcg bolus 後 25–50 mcg/h，或 terlipressin、somatostatin（AASLD 2024 Table 5）。Ceftriaxone 1 g 每 24 小時，最多 5 天，止血且無活動感染可停。使用 terlipressin 要監測血鈉。' },
+      { q: 'INR 1.8，要補 FFP 嗎？', a: '不要。INR 不反映肝病病人的止血狀態。Baveno VII 6.36 不建議 FFP，可能加重容量負荷與門脈高壓；AASLD 2024 也反對依 INR 或血小板目標輸血品。Tranexamic acid 同樣不建議（6.38）。' },
+      { q: 'Hb 8.4 要輸血嗎？', a: '先不必。Baveno VII 目標 7–8 g/dL，AASLD 2024 約 7 g/dL，再依心血管疾病、年齡、血流動力與持續出血調整。過度輸血會升高門脈壓。' },
+      { q: '內視鏡時機與呼吸道？', a: '復甦後 12 小時內。意識改變或正在吐血者內視鏡前插管，結束儘快拔管（Baveno VII 6.3、6.4、6.17）。沒有 QT 問題可考慮 erythromycin。不常規放鼻胃管。' },
+      { q: '套紮止血就結束了嗎？', a: '他是 Child–Pugh B9 且內視鏡時活動出血，符合 pre-emptive TIPS：首次內視鏡起 72 小時內，最好 24 小時內。院內沒有資源要及早轉院。不要等到再出血才想到。' },
+      { q: '內視鏡前開的 PPI？', a: '確認是靜脈曲張出血且無其他適應症就停（Baveno VII 6.12；AASLD 2024）。這和潰瘍出血的高劑量 PPI 相反。' },
+      { q: '還有哪些事容易漏？', a: '腹部影像排除門靜脈血栓與肝癌（6.26）；lactulose 預防肝性腦病變（6.33）；評估肝移植。沒做 TIPS 者，停血管活性藥時開始 NSBB，並排重複 EVL。' },
+    ],
+    pitfall: 'ACG 2021 與 ESGE 2021 的潰瘍流程都不適用於這裡。「B 級」不夠：要 >7 分，且內視鏡時活動出血。',
+    src: 'Baveno VII 6.2–6.36；AASLD 2024',
+  },
+  {
+    id: 'c6', tag: '胃靜脈曲張', title: 'B 肝肝硬化，GOV2 出血，Child–Pugh C12',
+    stem: '61 歲女性，B 型肝炎肝硬化，輕度腹水，近兩天嗜睡（肝性腦病變第 2 級）。解黑便並吐血一次。血壓 98/58 mmHg，心跳 104/分，Hb 7.8 g/dL，BUN 36 mg/dL。膽紅素 3.4 mg/dL、白蛋白 2.6 g/dL、INR 1.8。胃鏡見沿胃大彎延伸的靜脈曲張（GOV2），見到纖維栓，未活動出血。',
+    tools: {
+      gbs: { sex: 'female', bun: '36', hb: '7.8', sbp: '98', hr: '104', melena: 'yes', syncope: 'no', hepatic: 'yes', failure: 'no' },
+      tx: { hb: '7.8', context: 'variceal' },
+      tips: { child: '12', active: 'no', hvpg: '', cp: { bili: '3.4', alb: '2.6', inr: '1.8', ascites: '2', he: '2' } },
+    },
+    expect: { gbs: 16, cp: 12, cls: 'C', tips: 'eligible', tx: 'Hb 高於一般限制性參考閾值' },
+    steps: [
+      { q: '她嗜睡又吐過血，胃鏡前要做什麼？', a: '評估插管。Baveno VII 6.3 建議意識改變或正在吐血者內視鏡前插管。肝性腦病變以 lactulose 治療（6.32）。' },
+      { q: 'GOV2 可以直接套紮嗎？', a: '不是首選。Baveno VII 6.22 建議用組織黏著劑（如 N-butyl-cyanoacrylate）處理孤立性胃靜脈曲張與延伸超過賁門的 GOV2。AASLD 2024 指出 EVL 再出血較多，只在沒有其他選項且符合技術條件時使用。GOV1 才可 EVL 或黏著劑（6.23）。' },
+      { q: '影像要看什麼？', a: '除了門靜脈血栓與肝癌，還要描繪側枝循環（6.26）。有無胃腎分流會影響能否做 BRTO（6.40）。' },
+      { q: 'C12 符合 pre-emptive TIPS 嗎？', a: '符合 Baveno VII 6.27：C <14，且明文涵蓋 GOV1／GOV2，不要求內視鏡時活動出血。但 AASLD 2024 提醒，早期 TIPS 研究排除了非食道靜脈曲張出血，AASLD 對胃靜脈曲張強調依中心經驗與血管解剖決定，並由肝膽、內視鏡、介入放射共同評估。工具的「符合」只是轉介提示。' },
+      { q: '肝性腦病變和黃疸是 TIPS 禁忌嗎？', a: '入院時的 ACLF、肝性腦病變與高膽紅素，Baveno VII 6.28 說不應視為符合條件者的禁忌。' },
+      { q: '如果分數是 C14 呢？', a: 'Baveno VII 6.31：Child–Pugh ≥14，或 MELD >30 且 lactate >12 mmol/L，TIPS 可能無效，除非短期內可移植，個別決定。工具這時會顯示另一段提示，不會自動排除。' },
+      { q: '止不住血怎麼橋接？', a: '氣球壓迫作橋接，AASLD 2024 對胃靜脈曲張偏好 Linton-Nachlas 或 Minnesota 管的胃氣球。院內無胃靜脈曲張處理經驗就轉三級中心。' },
+    ],
+    pitfall: '把胃靜脈曲張全當食道靜脈曲張處理是常見錯誤。GOV1 與 GOV2／IGV1 的自然病程和治療都不同。',
+    src: 'Baveno VII 6.3、6.22–6.32、6.40；AASLD 2024',
+  },
+];
+
+// Option order is fixed; answers are spread A–D five each. `calc` items are asserted against clinical.js.
+export const quiz = [
+  { level: 'basic', q: '女性，BUN 24 mg/dL、Hb 11 g/dL、SBP 105、心跳 96，有黑便，無其他病史。GBS 是幾分？', o: ['4 分', '5 分', '6 分', '7 分'], a: 2,
+    calc: { gbs: { sex: 'female', bun: '24', hb: '11', sbp: '105', hr: '96', melena: 'yes', syncope: 'no', hepatic: 'no', failure: 'no' } },
+    x: 'BUN 22.4–27.9 得 3 分；女性 Hb 10–11.9 得 1 分；SBP 100–109 得 1 分；黑便 1 分；心跳未達 100 不計。合計 6 分。', s: 'ACG 2021 Table 2' },
+  { level: 'basic', q: 'ACG 2021 與 ESGE 2021 認為可考慮門診處置的 GBS 範圍是？', o: ['≤1 分', '≤3 分', '≤5 分', '≤7 分'], a: 0,
+    x: 'GBS 0–1。還要臨床穩定、無持續出血、可確保追蹤，由醫師決定，不是自動出院。', s: 'ACG 2021 #1；ESGE 2021' },
+  { level: 'basic', q: '血流動力穩定、無心血管病史的非靜脈曲張出血，ESGE 2021 的輸血閾值與輸後目標是？', o: ['≤6；6–7 g/dL', '≤7；7–9 g/dL', '≤8；≥10 g/dL', '≤9；≥11 g/dL'], a: 1,
+    x: 'Hb ≤7 g/dL 考慮輸血，輸後目標 7–9 g/dL。ACG 2021 同樣用 7 g/dL。', s: 'ESGE 2021；ACG 2021 #2' },
+  { level: 'basic', q: '血流動力穩定、有慢性心血管疾病的非靜脈曲張出血，ESGE 2021 的閾值與輸後目標是？', o: ['≤7；7–9 g/dL', '≤6；6–8 g/dL', '≤10；≥12 g/dL', '≤8；≥10 g/dL'], a: 3,
+    x: 'Hb ≤8 g/dL，輸後 ≥10 g/dL，低品質證據，須個別化。ACS 不套用這個穩定情境。', s: 'ESGE 2021' },
+  { level: 'basic', q: '非靜脈曲張 UGIB 完成復甦後，ESGE 2021 建議多久內做內視鏡？', o: ['≤6 小時', '≤12 小時', '≤24 小時', '≤72 小時'], a: 2,
+    x: '≤24 小時。ESGE 2021 不建議 ≤12 小時的急診內視鏡，與 ≤24 小時相比未改善預後。', s: 'ESGE 2021；ACG 2021 #5' },
+  { level: 'basic', q: '疑似急性靜脈曲張出血，復甦後多久內做內視鏡？', o: ['≤6 小時', '≤12 小時', '≤24 小時', '≤48 小時'], a: 1,
+    x: '就醫 12 小時內；不穩定者在安全可行時儘快。', s: 'Baveno VII 6.17；AASLD 2024' },
+  { level: 'basic', q: '下列哪一組潰瘍所見，ACG 2021 與 ESGE 2021 都建議內視鏡止血？', o: ['Ia、Ib、IIa', 'IIa、IIb、III', 'Ib、IIb、IIc', 'IIb、IIc、III'], a: 0,
+    x: '噴血、滲血、可見血管。IIb 兩份文件立場不同；IIc 與 III 不需止血。', s: 'ACG 2021 #6、#7；ESGE 2021' },
+  { level: 'basic', q: '關於 epinephrine 注射止血，何者正確？', o: ['是首選單一療法', '專用於 IIc 病灶', '不可單獨使用', '可取代熱凝固'], a: 2,
+    x: '要合併第二種方式。ACG 2021 #10 為強建議。', s: 'ACG 2021 #10；ESGE 2021' },
+  { level: 'basic', q: '高風險潰瘍內視鏡止血後，PPI 怎麼給？', o: ['高劑量 24 小時，每日兩次到第 30 天', '標準劑量 72 小時，每日一次到第 30 天', '高劑量 14 天，之後不再使用 PPI', '高劑量 72 小時，每日兩次到第 14 天'], a: 3,
+    x: '如 80 mg bolus + 8 mg/h，或間歇給藥，共 3 天；之後每日兩次到內視鏡後第 14 天，再每日一次。', s: 'ACG 2021 #13、#14；ESGE 2021' },
+  { level: 'basic', q: '急性靜脈曲張出血的抗生素預防，AASLD 2024 最常用的方式是？', o: ['Ceftriaxone 2 g 每 12 小時，14 天', 'Ceftriaxone 1 g 每 24 小時，最多 5 天', 'Ceftriaxone 1 g 每 12 小時，固定 7 天', '內視鏡後單次給藥即停，不再追加'], a: 1,
+    x: '止血且無活動感染可停，依當地抗藥性與過敏調整。已有感染要另按感染治療。', s: 'AASLD 2024；Baveno VII 6.7、6.9' },
+
+  { level: 'adv', q: '膽紅素 2.5 mg/dL、白蛋白 3.0 g/dL、INR 1.5、輕度腹水、無肝性腦病變。食道靜脈曲張內視鏡時正在出血。Pre-emptive TIPS？', o: ['符合：B8 且內視鏡時活動出血', '不符合：只有 C 級才適用', '不符合：須先測得 HVPG', '不符合：須等到再出血'], a: 0,
+    calc: { cp: { bili: '2.5', alb: '3.0', inr: '1.5', ascites: '2', he: '1' }, active: 'yes', tips: 'eligible' },
+    x: '2+2+1+2+1 = 8 分，B 級。B >7 且活動出血即符合。不為此常規加做 HVPG。', s: 'Baveno VII 6.27；AASLD 2024' },
+  { level: 'adv', q: 'Child–Pugh 14 分的食道靜脈曲張出血，暫無短期移植計畫。Baveno VII 對 TIPS 的立場是？', o: ['符合條件，24 小時內必做', '可能無效，應個別決定', '絕對禁止，救援也不可用', '只看 HVPG 是否高於 20'], a: 1,
+    x: '6.31：Child–Pugh ≥14，或 MELD >30 且 lactate >12 mmol/L，TIPS 可能無效，除非短期可移植。決定個別化，不是絕對禁止。', s: 'Baveno VII 6.27、6.31' },
+  { level: 'adv', q: '無心血管病史，SBP 82 mmHg、持續吐血（無肝硬化），Hb 7.8 g/dL。輸血決定？', o: ['Hb >7，不可輸', '輸液後複驗 <7 才輸', 'Hb 需 <6 才輸', '低血壓，可在達 7 前輸'], a: 3,
+    x: '限制性試驗排除了致命大出血，低血壓病人輸液後 Hb 還會下降。ACG 2021 認為可在達 7 之前輸血。', s: 'ACG 2021 #2 說明' },
+  { level: 'adv', q: 'GBS 15，輸液輸血後已穩定，凌晨兩點。依 Lau 2020（GBS ≥12）的結果，最合理的是？', o: ['立刻做，須在 6 小時內', '先用 PPI 72 小時再評估', '依現行建議 24 小時內做', '先做 CTA，暫不做內視鏡'], a: 2,
+    x: '<6 小時組 30 天死亡 8.9%，6–24 小時組 6.6%（差異 95% CI −2.3 至 6.9）；再出血 10.9% 對 7.8%。提早並未改善。足夠復甦後仍不穩定者另當別論（ESGE 2026 #4）。', s: 'Lau 2020；ACG 2021 #5；ESGE 2021' },
+  { level: 'adv', q: '次級預防服用 aspirin 加 clopidogrel，潰瘍出血已止血。ESGE 2021 怎麼處理？', o: ['aspirin 不停，第二種暫停，最好 5 天內恢復', 'aspirin 暫停，clopidogrel 繼續到止血滿 7 天', '兩種都停，4 週後由門診決定是否恢復', '兩種都不停，也不需要請心臟科討論'], a: 0,
+    x: 'Aspirin 不中斷；第二種抗血小板藥暫停，儘快恢復，最好 5 天內，並建議會診心臟科。持續 DAPT 者併用 PPI。', s: 'ESGE 2021' },
+  { level: 'adv', q: 'Forrest IIb 沖洗後仍附著血塊。關於指引立場，何者正確？', o: ['ACG 2021 強烈建議移除', 'ESGE 2021 不建議移除', '三份文件都建議不處理', 'ACG 2021 無法表態；ESGE 考慮移除'], a: 3,
+    x: 'ACG 2021 #7 無法提出建議；ESGE 2021 建議考慮移除（弱建議）；ESGE 2026 #5 建議治療，前提是技術足夠。', s: 'ACG 2021 #7；ESGE 2021；ESGE 2026 #5' },
+  { level: 'adv', q: '急性靜脈曲張出血，INR 2.1、血小板 62 × 10⁹/L，目前無難控制的出血。止血相關處置？', o: ['補 FFP 到 INR <1.5', '先輸血小板到 >100', '不依 INR 或血小板輸血品', '加上 tranexamic acid'], a: 2,
+    x: 'INR 不反映肝病止血狀態。Baveno VII 6.36 不建議 FFP，6.38 不建議 rFVIIa 與 tranexamic acid；AASLD 2024 不以 INR 或血小板為目標輸血品。止血失敗時才個別考慮（6.37）。', s: 'Baveno VII 6.34–6.38；AASLD 2024' },
+  { level: 'adv', q: 'GOV2 急性出血，內視鏡治療首選？', o: ['組織黏著劑', '套紮為唯一選擇', '止血粉第一線', '單用 epinephrine'], a: 0,
+    x: 'Baveno VII 6.22 建議用組織黏著劑；6.24 止血粉不作第一線。AASLD 2024 提到 EVL 再出血較多，只在沒有其他選項時使用。', s: 'Baveno VII 6.22–6.24；AASLD 2024' },
+  { level: 'adv', q: 'DOAC 病人嚴重持續出血，關於逆轉，兩份文件的差異是？', o: ['兩者都建議常規 PCC', '兩者都建議常規 andexanet', 'ESGE 2021 反對；ACG–CAG 建議用', 'ESGE 2021 可考慮；ACG–CAG 建議不給'], a: 3,
+    x: 'ESGE 2021：嚴重持續出血考慮逆轉劑或 PCC。ACG–CAG 2022：建議不給 PCC、idarucizumab、andexanet alfa（條件式）。危及生命時個別判斷。', s: 'ESGE 2021；ACG–CAG 2022' },
+  { level: 'adv', q: '潰瘍止血後再出血，第二次內視鏡以 over-the-scope clip 仍失敗。下一步？', o: ['第三次內視鏡', '經導管動脈栓塞', '提高 PPI 劑量', '立即開腹手術'], a: 1,
+    x: 'TAE 優先，TAE 不可得或失敗才手術。ACG 2021 #16 與 ESGE 2021 一致。', s: 'ACG 2021 #12、#15、#16；ESGE 2021' },
+];
+
+// Leaves restate the guideline points used above; update by hand when sources change.
+export const mindmap = [
+  {
+    id: 'triage', title: '到院與分流', sub: '先穩定，再算分數', tab: 'gbs', branches: [
+      { t: '第一步', l: [['灌流', '先恢復血流動力；Hb 初期可能未下降'], ['呼吸道', '吐血或意識改變時評估插管'], ['用藥史', 'NSAID、aspirin、P2Y12、warfarin、DOAC'], ['肝病線索', '已知或疑似肝硬化：直接走靜脈曲張路徑']] },
+      { t: 'GBS（0–23）', l: [['BUN', '18.2 → 2；22.4 → 3；28 → 4；70 → 6'], ['Hb 男', '12–12.9 → 1；10–11.9 → 3；<10 → 6'], ['Hb 女', '10–11.9 → 1；<10 → 6'], ['SBP', '100–109 → 1；90–99 → 2；<90 → 3'], ['其他', 'HR ≥100 +1；黑便 +1；暈厥 +2；肝病 +2；心衰竭 +2'], ['≤1', '穩定且可追蹤，可考慮門診'], ['限制', '不能排除靜脈曲張出血；腎病與慢性貧血不校正']] },
+      { t: '輸血', l: [['一般', '≤7；輸後 7–9 g/dL'], ['心血管疾病', '≤8；輸後 ≥10 g/dL（ESGE）'], ['ACS／休克／大量失血', '個別化，不等固定 Hb'], ['靜脈曲張', 'Baveno 7–8；AASLD 約 7 g/dL']] },
+    ],
+  },
+  {
+    id: 'nonvariceal', title: '非靜脈曲張', sub: '依 Forrest 分類處理', tab: 'nonvariceal', branches: [
+      { t: '內視鏡前', l: [['時機', '復甦後 ≤24 小時；不常規 ≤12 小時'], ['Erythromycin', '250 mg IV；ACG 20–90、ESGE 30–120 分鐘前'], ['PPI', 'ACG 不表態；ESGE 可考慮，不可延誤'], ['不建議', 'Tranexamic acid；常規鼻胃管']] },
+      { t: 'Forrest', l: [['Ia、Ib', 'Epinephrine + 第二種方式；>2 cm 等可考慮 cap clip'], ['IIa', '熱凝固、夾或硬化劑，可合併 epinephrine'], ['IIb', 'ESGE 考慮移除；ACG 不表態；未處理仍高劑量 PPI'], ['IIc、III', '不需止血，可考慮提早出院'], ['Epinephrine', '任何情況不單用'], ['ESGE 2026 更新', 'OTS clip 可作 Ia／Ib 第一線；止血粉不作第一線單一療法']] },
+      { t: '止血後', l: [['PPI', '高劑量 72 小時 → 每日兩次到第 14 天 → 每日一次'], ['Second-look', '不常規'], ['H. pylori', '急性期檢測；陰性要複驗；確認根除']] },
+      { t: '再出血', l: [['1', '重做內視鏡，可考慮 OTSC'], ['2', 'TAE'], ['3', 'TAE 不可得或失敗才手術']] },
+      { t: '抗栓藥', l: [['Aspirin 次級預防', '不中斷；中斷者最好 3–5 天內恢復'], ['Aspirin 一級預防', '暫停，重新評估適應症'], ['DAPT', 'Aspirin 不停；第二種最好 5 天內恢復；會診心臟科'], ['抗凝血劑', '止血後儘快，最好 7 天內或稍後，依血栓風險'], ['時機', '不依抗栓藥或 INR 決定內視鏡時機'], ['ACG–CAG 2022', '不輸血小板；warfarin 需要時用 PCC；DOAC 不給逆轉劑']] },
+    ],
+  },
+  {
+    id: 'variceal', title: '靜脈曲張', sub: '藥物先給，12 小時內內視鏡', tab: 'variceal', branches: [
+      { t: '立即開始', l: [['血管活性藥', 'Terlipressin、somatostatin 或 octreotide，2–5 天'], ['抗生素', 'Ceftriaxone 1 g q24h，最多 5 天'], ['輸血', '保守；過度輸血升高門脈壓'], ['不建議', 'FFP、rFVIIa、tranexamic acid']] },
+      { t: '內視鏡', l: [['時機', '復甦後 ≤12 小時，不穩定時安全可行就做'], ['插管', '意識改變或正在吐血；結束儘快拔管'], ['食道', 'EVL'], ['GOV1', 'EVL 或組織黏著劑'], ['GOV2、IGV1', '組織黏著劑；評估 TIPS／BRTO'], ['止血粉', '不作第一線']] },
+      { t: 'Pre-emptive TIPS', l: [['C 級', '10–13 分'], ['B 級', '8–9 分且內視鏡時活動出血'], ['HVPG', '已測得 >20 mmHg（Baveno）；不為此常規加做'], ['時窗', '首次內視鏡起 72 小時內，最好 24 小時內'], ['非禁忌', 'ACLF、入院肝性腦病變、高膽紅素（6.28）'], ['可能無效', 'C ≥14，或 MELD >30 且 lactate >12']] },
+      { t: '止血失敗', l: [['橋接', '金屬支架或氣球壓迫'], ['Salvage', 'PTFE 覆膜 TIPS'], ['5 天內再出血', '評估 rescue TIPS']] },
+      { t: '後續', l: [['PPI', '無其他適應症就停'], ['影像', 'CT／MRI 排除血栓、肝癌，描繪側枝'], ['肝性腦病變', 'Lactulose 清除腸道血液'], ['營養', '穩定後儘早進食'], ['次級預防', 'NSBB 或 carvedilol 加 EVL；已做 TIPS 者不需'], ['再出血', 'TIPS；評估肝移植']] },
+    ],
+  },
+];

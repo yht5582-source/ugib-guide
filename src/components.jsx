@@ -32,6 +32,8 @@ export function NumberField({ id, label, value, onChange, min = 0, max = 500, st
 
 export const Notice = ({ children, tone = '' }) => <div className={`notice ${tone}`}>{children}</div>;
 
+export const DemoBanner = ({ label }) => label ? <p className="demo-banner" role="status"><strong>目前是{label} 帶入的虛構數值，不是真實病人。</strong><span>修改或清除後此提示消失。</span></p> : null;
+
 export const Intro = ({ title, subtitle, children }) => (
   <header className="intro">
     <h2>{title}</h2>
@@ -46,6 +48,9 @@ export const sources = [
   ['Baveno VII 2022', 'de Franchis et al. Renewing consensus in portal hypertension. J Hepatol. 76:959–974.', 'https://doi.org/10.1016/j.jhep.2021.12.022', '第 6 節：急性靜脈曲張出血；6.27：pre-emptive TIPS 條件。'],
   ['AASLD 2024', 'Kaplan et al. Risk stratification and management of portal hypertension and varices in cirrhosis. Hepatology. 79:1180–1211.', 'https://doi.org/10.1097/HEP.0000000000000647', '急性出血組合治療、抗生素與高風險病人 TIPS；2023 線上發表，2024 正式卷期。'],
   ['AASLD TIPS 2024', 'Lee et al. TIPS, variceal embolization, and retrograde transvenous obliteration in variceal hemorrhage. Hepatology. 79:224–250.', 'https://doi.org/10.1097/HEP.0000000000000530', 'TIPS 與胃靜脈曲張之介入治療背景。'],
+  ['ESGE 2026', 'Gralnek et al. Endoscopic diagnosis and management of peptic ulcer bleeding: ESGE Guideline. Endoscopy. 58:899.', 'https://doi.org/10.1055/a-2863-8314', '僅讀摘要。工具仍依 ESGE 2021；教學分頁標示其更新之處（IIb、OTS clip、止血粉、預防性 TAE、抗凝血恢復）。'],
+  ['ACG–CAG 2022', 'Abraham et al. Management of anticoagulants and antiplatelets during acute GI bleeding and the periendoscopic period. Am J Gastroenterol. 117:542–558.', 'https://doi.org/10.14309/ajg.0000000000001627', '僅讀摘要。用於教學分頁的抗栓藥逆轉與血小板輸注。'],
+  ['Lau 2020', 'Lau et al. Timing of endoscopy for acute upper gastrointestinal bleeding. N Engl J Med. 382:1299–1308.', 'https://doi.org/10.1056/NEJMoa1912484', '僅讀摘要。用於教學分頁的內視鏡時機。'],
 ];
 
 export function Citations({ ids }) {

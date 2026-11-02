@@ -1,9 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { tipsAdvice, childPugh, emptyChildPugh, forrestGuidance } from './clinical.js';
-import { Intro, Steps, Notice, Citations, Select, NumberField } from './components.jsx';
+import { Intro, Steps, Notice, Citations, Select, NumberField, DemoBanner } from './components.jsx';
+import { useDemo } from './demo.js';
 
 export function NonVariceal() {
   const [forrest, setForrest] = useState('');
+  const [demo, setDemo] = useState('');
+  useDemo('forrest', (values, label) => { setForrest(values.forrest); setDemo(label); }, forrest !== '' && !demo);
   return <>
     <Intro title="非靜脈曲張 UGIB" subtitle="先復甦，再依內視鏡病灶處理" />
     <Notice tone="warning">休克、持續大量吐血或呼吸道保護困難：立即啟動急救與專科支援；時間目標不是等待時間。</Notice>
@@ -16,7 +19,8 @@ export function NonVariceal() {
     ]} />
     <section className="interactive-block">
       <h3>潰瘍內視鏡病灶提示</h3>
-      <Select id="forrest" label="Forrest 分類" value={forrest} onChange={setForrest} options={[
+      <DemoBanner label={demo} />
+      <Select id="forrest" label="Forrest 分類" value={forrest} onChange={x => { setDemo(''); setForrest(x); }} options={[
         ['active', 'Ia / Ib：噴射或滲血'],
         ['nbvv', 'IIa：可見血管（未出血）'],
         ['clot', 'IIb：附著血塊'],
@@ -28,12 +32,14 @@ export function NonVariceal() {
   </>;
 }
 
-function ChildPughCalculator({ onUse }) {
+function ChildPughCalculator({ onUse, demoCp }) {
   const [v, set] = useState({ ...emptyChildPugh });
+  const [open, setOpen] = useState(false);
+  useEffect(() => { if (demoCp) { set({ ...demoCp }); setOpen(true); } }, [demoCp]);
   const r = childPugh(v);
   const update = k => value => set(p => ({ ...p, [k]: value }));
   return (
-    <details className="child-pugh">
+    <details className="child-pugh" open={open} onToggle={e => setOpen(e.currentTarget.open)}>
       <summary>Child–Pugh 計算器（不知道總分時使用）</summary>
       <div className="detail-body">
         <div className="tips-form">
@@ -57,6 +63,10 @@ export function Variceal() {
   const [child, setChild] = useState('');
   const [active, setActive] = useState('');
   const [hvpg, setHvpg] = useState('');
+  const [demo, setDemo] = useState('');
+  const [demoCp, setDemoCp] = useState(null);
+  useDemo('tips', (values, label) => { setChild(values.child); setActive(values.active); setHvpg(values.hvpg); setDemoCp(values.cp); setDemo(label); }, (child !== '' || active !== '' || hvpg !== '') && !demo);
+  const edit = fn => x => { setDemo(''); fn(x); };
   const result = tipsAdvice(child, active, hvpg);
   return <>
     <Intro title="疑似／確認靜脈曲張出血" subtitle="藥物與抗生素立即開始，復甦後 12 小時內內視鏡" />
@@ -71,6 +81,7 @@ export function Variceal() {
     ]} />
     <section className="interactive-block">
       <h3>Pre-emptive TIPS 高風險條件檢核</h3>
+      <DemoBanner label={demo} />
       <p>主要用於急性食道靜脈曲張出血；Baveno VII 亦列 GOV1／GOV2，胃底靜脈曲張仍需專科評估。</p>
       <ul>
         <li>Child–Pugh C <strong>10–13 分</strong>；或</li>
@@ -78,15 +89,15 @@ export function Variceal() {
         <li>出血當時已測得 <strong>HVPG &gt;20 mmHg</strong>（Baveno VII）。不為完成此工具而常規加做 HVPG。</li>
       </ul>
       <div className="tips-form">
-        <NumberField id="child" label="Child–Pugh 總分" value={child} onChange={setChild} min={5} max={15} step="1" />
-        <Select id="active" label="首次內視鏡活動性出血" value={active} onChange={setActive} />
-        <NumberField id="hvpg" label="HVPG（mmHg，未測可留白）" value={hvpg} onChange={setHvpg} max={80} />
+        <NumberField id="child" label="Child–Pugh 總分" value={child} onChange={edit(setChild)} min={5} max={15} step="1" />
+        <Select id="active" label="首次內視鏡活動性出血" value={active} onChange={edit(setActive)} />
+        <NumberField id="hvpg" label="HVPG（mmHg，未測可留白）" value={hvpg} onChange={edit(setHvpg)} max={80} />
       </div>
-      <ChildPughCalculator onUse={setChild} />
+      <ChildPughCalculator onUse={edit(setChild)} demoCp={demoCp} />
       <Notice tone={result.kind === 'eligible' ? '' : result.kind === 'invalid' ? 'danger' : 'warning'}>
         <div aria-live="polite">{result.text}</div>
       </Notice>
-      <button type="button" className="outline" onClick={() => { setChild(''); setActive(''); setHvpg(''); }}>清除 TIPS 輸入</button>
+      <button type="button" className="outline" onClick={() => { setDemo(''); setChild(''); setActive(''); setHvpg(''); }}>清除 TIPS 輸入</button>
       <p className="muted">條件符合不等於可直接施作。須評估心肺疾病、感染、血管解剖、肝腎功能與移植計畫；嚴重腎病／透析族群在早期 TIPS 試驗代表性有限。Child–Pugh ≥14，或 MELD &gt;30 且 lactate &gt;12 mmol/L，應由專科個別衡量無效治療風險與近期移植可能性。</p>
     </section>
     <Citations ids={[2, 3, 4]} />

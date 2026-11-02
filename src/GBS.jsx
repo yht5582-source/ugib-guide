@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { calculateGBS, emptyGBS, flags, gbsLabels, gbsRanges } from './clinical.js';
-import { Intro, Select, NumberField, Citations, Notice } from './components.jsx';
+import { Intro, Select, NumberField, Citations, Notice, DemoBanner } from './components.jsx';
+import { useDemo } from './demo.js';
 
 // 示例 values only — not a real patient.
 const example = { sex: 'male', bun: '32', hb: '9.4', sbp: '96', hr: '108', melena: 'yes', syncope: 'no', hepatic: 'no', failure: 'no' };
@@ -10,17 +11,20 @@ const numberLabels = { bun: 'BUN（mg/dL）', hb: 'Hb（g/dL）', sbp: '收縮�
 export default function GBS() {
   const [v, set] = useState({ ...emptyGBS });
   const result = calculateGBS(v);
-  const update = k => value => set(p => ({ ...p, [k]: value }));
+  const [demo, setDemo] = useState('');
+  const update = k => value => { setDemo(''); set(p => ({ ...p, [k]: value })); };
   const filled = Object.values(v).some(x => x !== '');
+  useDemo('gbs', (values, label) => { set({ ...values }); setDemo(label); }, filled && !demo);
   const veryLow = result.total !== null && result.total <= 1;
 
   return <>
     <Intro title="Glasgow–Blatchford Score" subtitle="內視鏡前風險分層">使用臨床與實驗室參數，評估上消化道出血病人需要介入治療（輸血、內視鏡止血或手術）的風險。</Intro>
+    <DemoBanner label={demo} />
     <div className="calculator">
       <section className="form-panel">
         <div className="panel-head">
           <h3>臨床參數輸入</h3>
-          <button type="button" className="link-button" onClick={() => set({ ...example })}>載入示例</button>
+          <button type="button" className="link-button" onClick={() => { setDemo(''); set({ ...example }); }}>載入示例</button>
         </div>
         <div className="form-columns">
           <div>
@@ -51,7 +55,7 @@ export default function GBS() {
             : 'GBS ≥2：不符合極低風險門診分流條件。依出血、灌流及共病安排住院評估，復甦後 24 小時內內視鏡；分數本身不能指定 ICU 或處置時機。'}</p>
         {result.unstable && <Notice tone="danger">SBP &lt;90 mmHg：優先評估休克與立即復甦。</Notice>}
         {result.total !== null && <dl className="breakdown">{result.parts.map(([l, p]) => <div key={l}><dt>{l}</dt><dd>+{p}</dd></div>)}</dl>}
-        <button type="button" className="outline" onClick={() => set({ ...emptyGBS })}>清除輸入</button>
+        <button type="button" className="outline" onClick={() => { setDemo(''); set({ ...emptyGBS }); }}>清除輸入</button>
       </aside>
     </div>
     <details>

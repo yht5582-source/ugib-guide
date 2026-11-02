@@ -1,27 +1,31 @@
 import React, { useState } from 'react';
 import { transfusionAdvice, numeric } from './clinical.js';
-import { Intro, NumberField, Select, Notice, Citations } from './components.jsx';
+import { Intro, NumberField, Select, Notice, Citations, DemoBanner } from './components.jsx';
+import { useDemo } from './demo.js';
 
 export default function Transfusion() {
   const [hb, setHb] = useState('');
   const [context, setContext] = useState('');
+  const [demo, setDemo] = useState('');
+  useDemo('tx', (values, label) => { setHb(values.hb); setContext(values.context); setDemo(label); }, (hb !== '' || context !== '') && !demo);
   const advice = transfusionAdvice(hb, context);
   const hbError = hb !== '' && (!numeric(hb) || +hb <= 0 || +hb > 30) ? 'Hb 請輸入 >0 至 30 g/dL。' : undefined;
 
   return <>
     <Intro title="輸血閾值與策略" subtitle="以灌流與出血狀態優先，Hb 作為參考" />
     <Notice tone="warning">ACS、持續失血或休克需個別化；急性大量出血初期 Hb 可能低估嚴重程度，不可等待固定閾值。</Notice>
+    <DemoBanner label={demo} />
     <div className="calculator compact">
       <section className="form-panel">
         <h3>選擇臨床情境</h3>
-        <NumberField id="transfusion-hb" label="目前 Hb（g/dL）" value={hb} onChange={setHb} min={0.1} max={30} error={hbError} />
-        <Select id="context" label="輸血情境" value={context} onChange={setContext} options={[
+        <NumberField id="transfusion-hb" label="目前 Hb（g/dL）" value={hb} onChange={x => { setDemo(''); setHb(x); }} min={0.1} max={30} error={hbError} />
+        <Select id="context" label="輸血情境" value={context} onChange={x => { setDemo(''); setContext(x); }} options={[
           ['stable', '血流動力穩定，無心血管病史'],
           ['cv', '穩定，有心血管疾病病史'],
           ['acute', 'ACS／持續大量失血／休克'],
           ['variceal', '穩定的靜脈曲張出血'],
         ]} />
-        <button type="button" className="outline" onClick={() => { setHb(''); setContext(''); }}>清除輸血輸入</button>
+        <button type="button" className="outline" onClick={() => { setDemo(''); setHb(''); setContext(''); }}>清除輸血輸入</button>
       </section>
       <aside className="result-panel" aria-live="polite">
         <h3>{advice?.title ?? '待完成情境評估'}</h3>

@@ -12,6 +12,7 @@
 - 非靜脈曲張出血流程及 Forrest 病灶提示。
 - 靜脈曲張組合治療、12 小時內內視鏡／EVL、pre-emptive TIPS 條件檢核、救援與次級預防。
 - 各頁來源年份、原文 DOI 與指南差異說明。
+- 教學分頁：示範病例 6 例（虛構，可帶入工具）、考題 20 題（基礎 10、高階 10）、心智圖。內容在 `src/teach-content.js`，分數與答案由 `tests/teach.test.js` 對照 `src/clinical.js`。
 
 依使用者指定的 ACG 2021、ESGE 2021、Baveno VII 2022、AASLD 2024 整理；內容核對日 2026-10-25。這不是涵蓋所有最新指南的即時服務。AASLD 2024 門脈高壓 guidance statement 27 的 ceftriaxone 預防療程為最多 5 天，止血且無活動感染時可停；不混用其他文件的 7 天建議。
 
@@ -59,5 +60,7 @@ pnpm preview
 3. de Franchis R, et al. **Baveno VII 2022**. J Hepatol. 76:959–974. [DOI](https://doi.org/10.1016/j.jhep.2021.12.022)
 4. Kaplan DE, et al. **AASLD 2024**. Hepatology. 79:1180–1211. [DOI](https://doi.org/10.1097/HEP.0000000000000647)
 5. Lee EW, et al. **AASLD TIPS 2024**. Hepatology. 79:224–250. [DOI](https://doi.org/10.1097/HEP.0000000000000530)
+
+教學分頁另引用（僅讀摘要）：ESGE 2026（[DOI](https://doi.org/10.1055/a-2863-8314)）、ACG–CAG 2022（[DOI](https://doi.org/10.14309/ajg.0000000000001627)）、Lau 2020（[DOI](https://doi.org/10.1056/NEJMoa1912484)）。工具本身仍依上列五份。
 
 本工具以自行撰寫的摘要呈現；不包含指南原文全文、專有圖版或商標。臨床使用前請由機構確認與院內流程的適用性。

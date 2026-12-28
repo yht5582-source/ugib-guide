@@ -10,7 +10,7 @@ test('maximum 23',()=>assert.equal(calculateGBS({...base,bun:70,hb:6,sbp:80,hr:1
 test('minimum 0',()=>assert.equal(calculateGBS(base).total,0));
 test('zero Hb blocked',()=>assert.equal(calculateGBS({...base,hb:0}).total,null));
 test('invalid categorical value blocked',()=>assert.equal(calculateGBS({...base,melena:'unknown'}).total,null));
-for(const[child,active,hvpg,kind]of [['','','','incomplete'],[7,'yes','','not-met'],[8,'','','incomplete'],[8,'no','','not-met'],[8,'yes','','eligible'],[9,'yes','','eligible'],[10,'no','','eligible'],[13,'no','','eligible'],[14,'yes',25,'special'],[15,'no','','special'],[7,'no',20,'not-met'],[7,'no',20.01,'eligible'],['','',21,'eligible'],[4,'no','','invalid'],[8.5,'yes','','invalid'],[10,'no',-1,'invalid']])test(`TIPS ${child}/${active}/${hvpg}`,()=>assert.equal(tipsAdvice(child,active,hvpg).kind,kind));
+for(const[child,active,hvpg,kind]of [['','','','incomplete'],[7,'yes','','not-met'],[8,'','','incomplete'],[8,'no','','not-met'],[8,'yes','','eligible'],[9,'yes','','eligible'],[10,'no','','eligible'],[13,'no','','eligible'],[14,'yes',25,'special'],[15,'no','','special'],[7,'no',19.99,'not-met'],[7,'no',20,'eligible'],[7,'no',20.01,'eligible'],['','',21,'eligible'],[4,'no','','invalid'],[8.5,'yes','','invalid'],[10,'no',-1,'invalid']])test(`TIPS ${child}/${active}/${hvpg}`,()=>assert.equal(tipsAdvice(child,active,hvpg,'ov-gov1').kind,kind));
 test('shock does not wait for Hb',()=>assert.equal(transfusionAdvice(14,'acute').title,'立即個別化評估'));
 test('stable threshold 7',()=>assert.match(transfusionAdvice(7,'stable').title,/約達/));
 test('CV threshold 8',()=>assert.match(transfusionAdvice(8,'cv').title,/達 ESGE/));
@@ -29,3 +29,7 @@ test('Child-Pugh bad INR',()=>assert.equal(childPugh({...cpBase,inr:-1}).total,n
 test('Forrest Ia/Ib requires combination, not epinephrine alone',()=>assert.match(forrestGuidance.active,/第二種/));
 test('missing fields listed',()=>assert.deepEqual(calculateGBS({...base,hb:'',hr:''}).missing,['hb','hr']));
 test('transfusion variceal threshold 7',()=>assert.match(transfusionAdvice(7,'variceal').title,/約達/));
+
+test('TIPS requires confirmed varix source',()=>assert.equal(tipsAdvice(12,'yes',20,'').kind,'incomplete'));
+test('GOV2/IGV1 is evaluated separately',()=>assert.equal(tipsAdvice(12,'no',20,'fundal').kind,'fundal'));
+test('other varix source cannot meet automated threshold',()=>assert.equal(tipsAdvice(12,'yes',25,'other').kind,'incomplete'));

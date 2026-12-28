@@ -12,7 +12,7 @@ const toolInfo = {
   tips: ['帶入 TIPS 檢核', 'variceal'],
 };
 
-const tipsLabel = { eligible: '符合高風險條件，轉介評估', special: '另需個別評估', 'not-met': '已填資料未符合', incomplete: '資料不足', invalid: '輸入無效' };
+const tipsLabel = { fundal: '胃底靜脈曲張：專屬 definitive 治療評估', eligible: '符合高風險條件，轉介評估', special: '另需個別評估', 'not-met': '已填資料未符合', incomplete: '資料不足', invalid: '輸入無效' };
 const forrestLabel = { active: 'Ia／Ib', nbvv: 'IIa', clot: 'IIb', low: 'IIc／III' };
 
 function CaseResults({ c }) {
@@ -26,7 +26,7 @@ function CaseResults({ c }) {
       <div><dt>輸血工具（Hb {tx.hb}）</dt><dd>{advice.title}</dd></div>
       {forrest && <div className="wide"><dt>Forrest {forrestLabel[forrest.forrest]}</dt><dd className="plain">{forrestGuidance[forrest.forrest]}</dd></div>}
       {cp && <div><dt>Child–Pugh</dt><dd>{cp.total} 分（{cp.cls} 級）</dd></div>}
-      {tips && <div><dt>Pre-emptive TIPS 檢核</dt><dd>{tipsLabel[tipsAdvice(tips.child, tips.active, tips.hvpg).kind]}</dd></div>}
+      {tips && <div><dt>Pre-emptive TIPS 檢核</dt><dd>{tipsLabel[tipsAdvice(tips.child, tips.active, tips.hvpg, tips.source).kind]}</dd></div>}
     </dl>
   );
 }

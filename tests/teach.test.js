@@ -23,13 +23,13 @@ for (const c of cases) {
   });
   test(`${c.id} Child-Pugh and TIPS match expect`, () => {
     if (!c.tools.tips) return assert.equal(c.expect.cp, undefined);
-    const { child, active, hvpg, cp } = c.tools.tips;
+    const { child, active, hvpg, cp, source } = c.tools.tips;
     assert.deepEqual(Object.keys(cp).sort(), Object.keys(emptyChildPugh).sort());
     const r = childPugh(cp);
     assert.equal(r.total, c.expect.cp);
     assert.equal(r.cls, c.expect.cls);
     assert.equal(String(r.total), child);
-    assert.equal(tipsAdvice(child, active, hvpg).kind, c.expect.tips);
+    assert.equal(tipsAdvice(child, active, hvpg, source).kind, c.expect.tips);
   });
   test(`${c.id} has steps, pitfall and source`, () => {
     assert.ok(c.steps.length >= 4);
@@ -76,7 +76,7 @@ test('TIPS calc question matches engine', () => {
   const q = quiz.find(x => x.calc?.cp);
   const r = childPugh(q.calc.cp);
   assert.equal(r.total, 8);
-  assert.equal(tipsAdvice(String(r.total), q.calc.active, '').kind, q.calc.tips);
+  assert.equal(tipsAdvice(String(r.total), q.calc.active, '', 'ov-gov1').kind, q.calc.tips);
 });
 
 test('mind map trunks point at real tabs', () => {

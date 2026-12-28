@@ -73,7 +73,7 @@ export function transfusionAdvice(hb, context) {
   return {
     title: +hb <= 7 ? '約達限制性輸血參考閾值' : 'Hb 高於一般限制性參考閾值',
     text: context === 'variceal'
-      ? '靜脈曲張出血採保守輸血；Baveno VII 目標 Hb 7–8 g/dL，依持續失血、灌流、年齡與心血管疾病調整，避免過度輸血。'
+      ? '靜脈曲張出血採保守輸血；Baveno VIII 目標 Hb 7–8 g/dL，依持續失血、灌流、年齡與心血管疾病調整，避免過度輸血。'
       : '一般穩定 UGIB：ACG 2021 建議閾值 7 g/dL；ESGE 2021 無心血管病史者 Hb ≤7 g/dL 時考慮輸血，輸後目標 7–9 g/dL。數值不能單獨決定是否輸血。',
   };
 }
@@ -102,7 +102,9 @@ export function childPugh(v) {
   return { total, cls: total <= 6 ? 'A' : total <= 9 ? 'B' : 'C', missing: [], errors };
 }
 
-export function tipsAdvice(child, active, hvpg) {
+export function tipsAdvice(child, active, hvpg, source = '') {
+  if (source === 'fundal') return { kind: 'fundal', text: 'GOV2／IGV1：不套用食道／GOV1 的 pTIPS 門檻。立即多專科評估組織黏著劑或 EUS 止血與 definitive TIPS ± 栓塞，禁忌時依解剖與資源選擇其他策略（Baveno VIII 5.39–5.41）。' };
+  if (source !== 'ov-gov1') return { kind: 'incomplete', text: '請先確認出血來源；pTIPS 分數條件限食道靜脈曲張或 GOV1，GOV2／IGV1 另循專屬流程。' };
   if (child !== '' && (!numeric(child) || !Number.isInteger(+child) || +child < 5 || +child > 15)) {
     return { kind: 'invalid', text: 'Child–Pugh 總分須為 5–15 的整數。' };
   }
@@ -112,7 +114,7 @@ export function tipsAdvice(child, active, hvpg) {
   if (+child >= 14) {
     return { kind: 'special', text: 'Child–Pugh 14–15：不屬一般 pre-emptive TIPS 選擇條件。需肝臟／介入／移植團隊個別評估效益與無效治療風險；不能由本工具自動排除救援治療。' };
   }
-  if ((+child >= 10 && +child <= 13) || (+child >= 8 && +child <= 9 && active === 'yes') || (hvpg !== '' && +hvpg > 20)) {
+  if ((+child >= 10 && +child <= 13) || (+child >= 8 && +child <= 9 && active === 'yes') || (hvpg !== '' && +hvpg >= 20)) {
     return { kind: 'eligible', text: '符合至少一項高風險條件：立即聯絡肝臟與介入團隊評估 pre-emptive TIPS。此為轉介提示，仍須確認出血型態、禁忌與整體適應性。' };
   }
   if (child === '' || (active === '' && +child >= 8 && +child <= 9)) {
@@ -123,8 +125,8 @@ export function tipsAdvice(child, active, hvpg) {
 
 // Forrest classes split per ESGE 2021 statements 5–7 / ACG 2021.
 export const forrestGuidance = {
-  active: 'Forrest Ia / Ib（噴射或滲血）：需內視鏡止血。ESGE 2021 建議 epinephrine 注射合併第二種方式（接觸式熱凝固或機械夾）；epinephrine 不可單獨使用。ACG 2021 亦建議活動出血潰瘍可考慮 TC-325 止血粉。標準方式無法止血時，考慮止血粉或 cap-mounted clip（OTSC）。',
-  nbvv: 'Forrest IIa（可見血管，未出血）：需內視鏡止血。熱凝固、機械夾或硬化劑注射，可單用或合併 epinephrine；epinephrine 不可單獨使用。',
-  clot: 'Forrest IIb（附著血塊）：ESGE 建議考慮移除血塊，處理下方高風險病灶；ACG 對沖洗後仍附著血塊的內視鏡治療無法提出贊成或反對建議。未接受內視鏡治療者仍給高劑量 PPI，個別評估。',
+  active: 'Forrest Ia / Ib（噴射或滲血）：需內視鏡止血。ESGE 建議 epinephrine 合併第二種方式，不能單用；ESGE 2026 可考慮 OTS clip 第一線單用（條件式）。ACG 2021 可考慮 TC-325，ESGE 2026 不建議止血粉作第一線單一療法；標準止血失敗可考慮止血粉或 OTS clip。',
+  nbvv: 'Forrest IIa（可見血管，未出血）：需內視鏡止血。熱凝固、機械夾或硬化劑注射，可單用或合併 epinephrine；epinephrine 不可單獨使用。ESGE 2026 可考慮 OTS clip 或 hemostatic forceps soft coagulation 單用（條件式）。',
+  clot: 'Forrest IIb（附著血塊）：ESGE 2026 建議有足夠技術時移除血塊並處理下方高風險病灶；ACG 對沖洗後仍附著血塊的內視鏡治療無法提出贊成或反對建議。未接受內視鏡治療者仍給高劑量 PPI，個別評估。',
   low: 'Forrest IIc / III（平坦色素斑或乾淨基底）：通常不需內視鏡止血；依整體臨床狀態、病因與追蹤安排考慮提早出院。',
 };

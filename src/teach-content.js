@@ -1,5 +1,5 @@
 // Teaching content for the 示範病例 / 考題 / 心智圖 tabs (no React, so tests can assert it against clinical.js).
-// Every patient below is fictional. Sources read 2026-11-02; ESGE 2026, ACG–CAG 2022 and Lau 2020 from abstracts only.
+// Every patient below is fictional. Updated 2026-12-28: ESGE 2026 full text and Baveno VIII Panel 5; historical sources identified.
 
 // `tools` values are the exact inputs of each calculator tab; `expect` is asserted in tests/teach.test.js.
 export const cases = [
@@ -85,20 +85,20 @@ export const cases = [
     tools: {
       gbs: { sex: 'male', bun: '30', hb: '8.4', sbp: '104', hr: '112', melena: 'no', syncope: 'no', hepatic: 'yes', failure: 'no' },
       tx: { hb: '8.4', context: 'variceal' },
-      tips: { child: '9', active: 'yes', hvpg: '', cp: { bili: '2.6', alb: '3.0', inr: '1.8', ascites: '2', he: '1' } },
+      tips: { source: 'ov-gov1', child: '9', active: 'yes', hvpg: '', cp: { bili: '2.6', alb: '3.0', inr: '1.8', ascites: '2', he: '1' } },
     },
     expect: { gbs: 14, cp: 9, cls: 'B', tips: 'eligible', tx: 'Hb 高於一般限制性參考閾值' },
     steps: [
       { q: '胃鏡之前最先給什麼？', a: '不等內視鏡確認，立即開始血管活性藥和抗生素。例如 octreotide 50 mcg bolus 後 25–50 mcg/h，或 terlipressin、somatostatin（AASLD 2024 Table 5）。Ceftriaxone 1 g 每 24 小時，最多 5 天，止血且無活動感染可停。使用 terlipressin 要監測血鈉。' },
       { q: 'INR 1.8，要補 FFP 嗎？', a: '不要。INR 不反映肝病病人的止血狀態。Baveno VII 6.36 不建議 FFP，可能加重容量負荷與門脈高壓；AASLD 2024 也反對依 INR 或血小板目標輸血品。Tranexamic acid 同樣不建議（6.38）。' },
-      { q: 'Hb 8.4 要輸血嗎？', a: '先不必。Baveno VII 目標 7–8 g/dL，AASLD 2024 約 7 g/dL，再依心血管疾病、年齡、血流動力與持續出血調整。過度輸血會升高門脈壓。' },
+      { q: 'Hb 8.4 要輸血嗎？', a: '若穩定且未持續出血，通常不需立即輸血。Baveno VIII 目標 7–8 g/dL，AASLD 2024 約 7 g/dL，再依心血管疾病、年齡、血流動力與持續出血調整。過度輸血會升高門脈壓。' },
       { q: '內視鏡時機與呼吸道？', a: '復甦後 12 小時內。意識改變或正在吐血者內視鏡前插管，結束儘快拔管（Baveno VII 6.3、6.4、6.17）。沒有 QT 問題可考慮 erythromycin。不常規放鼻胃管。' },
       { q: '套紮止血就結束了嗎？', a: '他是 Child–Pugh B9 且內視鏡時活動出血，符合 pre-emptive TIPS：首次內視鏡起 72 小時內，最好 24 小時內。院內沒有資源要及早轉院。不要等到再出血才想到。' },
       { q: '內視鏡前開的 PPI？', a: '確認是靜脈曲張出血且無其他適應症就停（Baveno VII 6.12；AASLD 2024）。這和潰瘍出血的高劑量 PPI 相反。' },
       { q: '還有哪些事容易漏？', a: '腹部影像排除門靜脈血栓與肝癌（6.26）；lactulose 預防肝性腦病變（6.33）；評估肝移植。沒做 TIPS 者，停血管活性藥時開始 NSBB，並排重複 EVL。' },
     ],
     pitfall: 'ACG 2021 與 ESGE 2021 的潰瘍流程都不適用於這裡。「B 級」不夠：要 >7 分，且內視鏡時活動出血。',
-    src: 'Baveno VII 6.2–6.36；AASLD 2024',
+    src: 'Baveno VII（歷史）；Baveno VIII 2026 Panel 5；AASLD 2024',
   },
   {
     id: 'c6', tag: '胃靜脈曲張', title: 'B 肝肝硬化，GOV2 出血，Child–Pugh C12',
@@ -106,20 +106,20 @@ export const cases = [
     tools: {
       gbs: { sex: 'female', bun: '36', hb: '7.8', sbp: '98', hr: '104', melena: 'yes', syncope: 'no', hepatic: 'yes', failure: 'no' },
       tx: { hb: '7.8', context: 'variceal' },
-      tips: { child: '12', active: 'no', hvpg: '', cp: { bili: '3.4', alb: '2.6', inr: '1.8', ascites: '2', he: '2' } },
+      tips: { source: 'fundal', child: '12', active: 'no', hvpg: '', cp: { bili: '3.4', alb: '2.6', inr: '1.8', ascites: '2', he: '2' } },
     },
-    expect: { gbs: 16, cp: 12, cls: 'C', tips: 'eligible', tx: 'Hb 高於一般限制性參考閾值' },
+    expect: { gbs: 16, cp: 12, cls: 'C', tips: 'fundal', tx: 'Hb 高於一般限制性參考閾值' },
     steps: [
       { q: '她嗜睡又吐過血，胃鏡前要做什麼？', a: '評估插管。Baveno VII 6.3 建議意識改變或正在吐血者內視鏡前插管。肝性腦病變以 lactulose 治療（6.32）。' },
-      { q: 'GOV2 可以直接套紮嗎？', a: '不是首選。Baveno VII 6.22 建議用組織黏著劑（如 N-butyl-cyanoacrylate）處理孤立性胃靜脈曲張與延伸超過賁門的 GOV2。AASLD 2024 指出 EVL 再出血較多，只在沒有其他選項且符合技術條件時使用。GOV1 才可 EVL 或黏著劑（6.23）。' },
+      { q: 'GOV2 可以直接套紮嗎？', a: '不是首選。Baveno VII 6.22 建議用組織黏著劑（如 N-butyl-cyanoacrylate）處理孤立性胃靜脈曲張與延伸超過賁門的 GOV2。AASLD 2024 指出 EVL 再出血較多，只在沒有其他選項且符合技術條件時使用。Baveno VIII 5.29：GOV1 以 EVL；GOV2／IGV1 可採黏著劑或 EUS 導引止血（5.40）。' },
       { q: '影像要看什麼？', a: '除了門靜脈血栓與肝癌，還要描繪側枝循環（6.26）。有無胃腎分流會影響能否做 BRTO（6.40）。' },
-      { q: 'C12 符合 pre-emptive TIPS 嗎？', a: '符合 Baveno VII 6.27：C <14，且明文涵蓋 GOV1／GOV2，不要求內視鏡時活動出血。但 AASLD 2024 提醒，早期 TIPS 研究排除了非食道靜脈曲張出血，AASLD 對胃靜脈曲張強調依中心經驗與血管解剖決定，並由肝膽、內視鏡、介入放射共同評估。工具的「符合」只是轉介提示。' },
+      { q: 'C12 符合 pre-emptive TIPS 嗎？', a: 'Baveno VIII 5.31 已將 pTIPS 分數門檻限於食道／GOV1。她是 GOV2，不套用 C12 門檻。5.39–41 建議多專科快速控制出血：組織黏著劑或 EUS，及早評估 definitive TIPS ± 栓塞，若 TIPS 禁忌依解剖與資源選擇其他治療。' },
       { q: '肝性腦病變和黃疸是 TIPS 禁忌嗎？', a: '入院時的 ACLF、肝性腦病變與高膽紅素，Baveno VII 6.28 說不應視為符合條件者的禁忌。' },
-      { q: '如果分數是 C14 呢？', a: 'Baveno VII 6.31：Child–Pugh ≥14，或 MELD >30 且 lactate >12 mmol/L，TIPS 可能無效，除非短期內可移植，個別決定。工具這時會顯示另一段提示，不會自動排除。' },
+      { q: '如果分數是 C14 呢？', a: 'Child–Pugh ≥14 不屬一般食道／GOV1 pTIPS C10–13 條件；Baveno VIII 5.37 強調難控制出血一律逐案討論 salvage TIPS，不應由分數自動排除。' },
       { q: '止不住血怎麼橋接？', a: '氣球壓迫作橋接，AASLD 2024 對胃靜脈曲張偏好 Linton-Nachlas 或 Minnesota 管的胃氣球。院內無胃靜脈曲張處理經驗就轉三級中心。' },
     ],
     pitfall: '把胃靜脈曲張全當食道靜脈曲張處理是常見錯誤。GOV1 與 GOV2／IGV1 的自然病程和治療都不同。',
-    src: 'Baveno VII 6.3、6.22–6.32、6.40；AASLD 2024',
+    src: 'Baveno VII（歷史）；Baveno VIII 2026 5.31、5.37、5.39–41；AASLD 2024',
   },
 ];
 
@@ -149,9 +149,9 @@ export const quiz = [
 
   { level: 'adv', q: '膽紅素 2.5 mg/dL、白蛋白 3.0 g/dL、INR 1.5、輕度腹水、無肝性腦病變。食道靜脈曲張內視鏡時正在出血。Pre-emptive TIPS？', o: ['符合：B8 且內視鏡時活動出血', '不符合：只有 C 級才適用', '不符合：須先測得 HVPG', '不符合：須等到再出血'], a: 0,
     calc: { cp: { bili: '2.5', alb: '3.0', inr: '1.5', ascites: '2', he: '1' }, active: 'yes', tips: 'eligible' },
-    x: '2+2+1+2+1 = 8 分，B 級。B >7 且活動出血即符合。不為此常規加做 HVPG。', s: 'Baveno VII 6.27；AASLD 2024' },
-  { level: 'adv', q: 'Child–Pugh 14 分的食道靜脈曲張出血，暫無短期移植計畫。Baveno VII 對 TIPS 的立場是？', o: ['符合條件，24 小時內必做', '可能無效，應個別決定', '絕對禁止，救援也不可用', '只看 HVPG 是否高於 20'], a: 1,
-    x: '6.31：Child–Pugh ≥14，或 MELD >30 且 lactate >12 mmol/L，TIPS 可能無效，除非短期可移植。決定個別化，不是絕對禁止。', s: 'Baveno VII 6.27、6.31' },
+    x: '2+2+1+2+1 = 8 分，B 級。食道／GOV1 的 B8–9 且活動出血符合；另已測 HVPG ≥20 亦符合。不為此常規加做 HVPG。', s: 'Baveno VIII 2026 5.31；AASLD 2024' },
+  { level: 'adv', q: 'Child–Pugh 14 分的食道靜脈曲張出血，暫無短期移植計畫。Baveno VIII 對救援 TIPS 的立場是？', o: ['符合條件，24 小時內必做', '應個別討論', '絕對禁止，救援也不可用', '只看 HVPG 是否高於 20'], a: 1,
+    x: 'Baveno VIII 5.31：C14–15 不符一般 pTIPS C10–13 條件。5.37：難控制出血依個案討論救援 TIPS，不因分數自動排除。', s: 'Baveno VIII 2026 5.31、5.37' },
   { level: 'adv', q: '無心血管病史，SBP 82 mmHg、持續吐血（無肝硬化），Hb 7.8 g/dL。輸血決定？', o: ['Hb >7，不可輸', '輸液後複驗 <7 才輸', 'Hb 需 <6 才輸', '低血壓，可在達 7 前輸'], a: 3,
     x: '限制性試驗排除了致命大出血，低血壓病人輸液後 Hb 還會下降。ACG 2021 認為可在達 7 之前輸血。', s: 'ACG 2021 #2 說明' },
   { level: 'adv', q: 'GBS 15，輸液輸血後已穩定，凌晨兩點。依 Lau 2020（GBS ≥12）的結果，最合理的是？', o: ['立刻做，須在 6 小時內', '先用 PPI 72 小時再評估', '依現行建議 24 小時內做', '先做 CTA，暫不做內視鏡'], a: 2,
@@ -181,8 +181,8 @@ export const mindmap = [
   },
   {
     id: 'nonvariceal', title: '非靜脈曲張', sub: '依 Forrest 分類處理', tab: 'nonvariceal', branches: [
-      { t: '內視鏡前', l: [['時機', '復甦後 ≤24 小時；不常規 ≤12 小時'], ['Erythromycin', '250 mg IV；ACG 20–90、ESGE 30–120 分鐘前'], ['PPI', 'ACG 不表態；ESGE 可考慮，不可延誤'], ['不建議', 'Tranexamic acid；常規鼻胃管']] },
-      { t: 'Forrest', l: [['Ia、Ib', 'Epinephrine + 第二種方式；>2 cm 等可考慮 cap clip'], ['IIa', '熱凝固、夾或硬化劑，可合併 epinephrine'], ['IIb', 'ESGE 考慮移除；ACG 不表態；未處理仍高劑量 PPI'], ['IIc、III', '不需止血，可考慮提早出院'], ['Epinephrine', '任何情況不單用'], ['ESGE 2026 更新', 'OTS clip 可作 Ia／Ib 第一線；止血粉不作第一線單一療法']] },
+      { t: '內視鏡前', l: [['時機', '復甦後 ≤24 小時；復甦後仍不穩定者例外（ESGE 2026）'], ['Erythromycin', '250 mg IV；ACG 20–90、ESGE 30–120 分鐘前'], ['PPI', 'ACG 不表態；ESGE 可考慮，不可延誤'], ['不建議', 'Tranexamic acid；常規鼻胃管；腎病注意容量負荷及抗凝策略']] },
+      { t: 'Forrest', l: [['Ia、Ib', 'Epinephrine + 第二種方式；>2 cm 等可考慮 cap clip'], ['IIa', '熱凝固、夾或硬化劑，可合併 epinephrine'], ['IIb', 'ESGE 2026 技術足夠時建議治療；ACG 不表態；未處理仍高劑量 PPI'], ['IIc、III', '不需止血，可考慮提早出院'], ['Epinephrine', '任何情況不單用'], ['ESGE 2026 更新', 'OTS clip 可作 Ia／Ib 第一線；止血粉不作第一線單一療法']] },
       { t: '止血後', l: [['PPI', '高劑量 72 小時 → 每日兩次到第 14 天 → 每日一次'], ['Second-look', '不常規'], ['H. pylori', '急性期檢測；陰性要複驗；確認根除']] },
       { t: '再出血', l: [['1', '重做內視鏡，可考慮 OTSC'], ['2', 'TAE'], ['3', 'TAE 不可得或失敗才手術']] },
       { t: '抗栓藥', l: [['Aspirin 次級預防', '不中斷；中斷者最好 3–5 天內恢復'], ['Aspirin 一級預防', '暫停，重新評估適應症'], ['DAPT', 'Aspirin 不停；第二種最好 5 天內恢復；會診心臟科'], ['抗凝血劑', '止血後儘快，最好 7 天內或稍後，依血栓風險'], ['時機', '不依抗栓藥或 INR 決定內視鏡時機'], ['ACG–CAG 2022', '不輸血小板；warfarin 需要時用 PCC；DOAC 不給逆轉劑']] },
@@ -190,9 +190,9 @@ export const mindmap = [
   },
   {
     id: 'variceal', title: '靜脈曲張', sub: '藥物先給，12 小時內內視鏡', tab: 'variceal', branches: [
-      { t: '立即開始', l: [['血管活性藥', 'Terlipressin、somatostatin 或 octreotide，2–5 天'], ['抗生素', 'Ceftriaxone 1 g q24h，最多 5 天'], ['輸血', '保守；過度輸血升高門脈壓'], ['不建議', 'FFP、rFVIIa、tranexamic acid']] },
-      { t: '內視鏡', l: [['時機', '復甦後 ≤12 小時，不穩定時安全可行就做'], ['插管', '意識改變或正在吐血；結束儘快拔管'], ['食道', 'EVL'], ['GOV1', 'EVL 或組織黏著劑'], ['GOV2、IGV1', '組織黏著劑；評估 TIPS／BRTO'], ['止血粉', '不作第一線']] },
-      { t: 'Pre-emptive TIPS', l: [['C 級', '10–13 分'], ['B 級', '8–9 分且內視鏡時活動出血'], ['HVPG', '已測得 >20 mmHg（Baveno）；不為此常規加做'], ['時窗', '首次內視鏡起 72 小時內，最好 24 小時內'], ['非禁忌', 'ACLF、入院肝性腦病變、高膽紅素（6.28）'], ['可能無效', 'C ≥14，或 MELD >30 且 lactate >12']] },
+      { t: '立即開始', l: [['血管活性藥', 'Terlipressin、somatostatin 或 octreotide，2–5 天或至 TIPS'], ['抗生素', 'AASLD 2024 ceftriaxone 最多5天；VIII 依感染風險及 Child 分級個別化'], ['輸血', '保守；過度輸血升高門脈壓'], ['不建議', 'FFP、rFVIIa、tranexamic acid']] },
+      { t: '內視鏡', l: [['時機', '復甦後 ≤12 小時，不穩定時安全可行就做'], ['插管', '意識改變或正在吐血；結束儘快拔管'], ['食道', 'EVL'], ['GOV1', 'EVL'], ['GOV2、IGV1', '組織黏著劑或 EUS；及早評估 definitive TIPS ± 栓塞'], ['止血粉', '不作第一線']] },
+      { t: 'Pre-emptive TIPS', l: [['C 級', '10–13 分'], ['B 級', '8–9 分且內視鏡時活動出血'], ['HVPG', '已測得 ≥20 mmHg（Baveno VIII）；限食道／GOV1，不為此常規加做'], ['時窗', '首次內視鏡起 72 小時內，最好 24 小時內'], ['非禁忌', 'ACLF、入院肝性腦病變、高膽紅素（6.28）'], ['救援', '難控制出血逐案討論 salvage TIPS；不依分數自動排除']] },
       { t: '止血失敗', l: [['橋接', '金屬支架或氣球壓迫'], ['Salvage', 'PTFE 覆膜 TIPS'], ['5 天內再出血', '評估 rescue TIPS']] },
       { t: '後續', l: [['PPI', '無其他適應症就停'], ['影像', 'CT／MRI 排除血栓、肝癌，描繪側枝'], ['肝性腦病變', 'Lactulose 清除腸道血液'], ['營養', '穩定後儘早進食'], ['次級預防', 'NSBB 或 carvedilol 加 EVL；已做 TIPS 者不需'], ['再出血', 'TIPS；評估肝移植']] },
     ],

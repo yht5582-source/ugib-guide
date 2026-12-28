@@ -13,7 +13,7 @@ export default function Transfusion() {
 
   return <>
     <Intro title="輸血閾值與策略" subtitle="以灌流與出血狀態優先，Hb 作為參考" />
-    <Notice tone="warning">ACS、持續失血或休克需個別化；急性大量出血初期 Hb 可能低估嚴重程度，不可等待固定閾值。</Notice>
+    <Notice tone="warning">ACS、持續失血或休克需個別化；急性大量出血初期 Hb 可能尚未下降，不可等待固定閾值。</Notice>
     <DemoBanner label={demo} />
     <div className="calculator compact">
       <section className="form-panel">
@@ -40,7 +40,7 @@ export default function Transfusion() {
       <tbody>
         <tr><th>非靜脈曲張，穩定、無心血管病史</th><td>7</td><td>7–9</td><td>ACG 2021；ESGE 2021</td></tr>
         <tr><th>非靜脈曲張，有心血管疾病</th><td>≤8</td><td>≥10</td><td>ESGE 2021（低品質證據）</td></tr>
-        <tr><th>靜脈曲張出血</th><td>7</td><td>7–8</td><td>Baveno VII；AASLD 2024</td></tr>
+        <tr><th>靜脈曲張出血</th><td>7</td><td>7–8</td><td>Baveno VIII 2026；AASLD 2024</td></tr>
         <tr><th>ACS／休克／大量失血</th><td colSpan="2">個別化，不等待固定 Hb</td><td>—</td></tr>
       </tbody>
     </table></div>
